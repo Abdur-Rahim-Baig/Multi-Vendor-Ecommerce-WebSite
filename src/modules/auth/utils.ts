@@ -12,13 +12,16 @@ export const generateAuthCookie = async ({
   value,
 }: Props) => {
   const cookies = await getCookies();
-    cookies.set({
-      name: `${prefix}-token`,
-      value: value,
-      httpOnly: true,
-      path:"/",
-      sameSite: "none",
+  cookies.set({
+    name: `${prefix}-token`,
+    value,
+    httpOnly: true,
+    path: "/",
+    // Domain and cross-site cookie attributes are only needed for production subdomains.
+    ...(process.env.NODE_ENV !== "development" && {
+      sameSite: "none" as const,
       domain: process.env.NEXT_PUBLIC_ROOT_DOMAIN,
-      secure: process.env.NODE_ENV === "production",
-    });
-} 
+      secure: true,
+    }),
+  });
+};
