@@ -2,12 +2,6 @@ import type { CollectionConfig } from 'payload'
 import { tenantsArrayField } from "@payloadcms/plugin-multi-tenant/fields";
 import { isSuperAdmin } from '@/lib/access';
 
-const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN?.split(":")[0];
-const authCookieDomain =
-  process.env.NODE_ENV === "production" && rootDomain !== "localhost"
-    ? rootDomain
-    : undefined;
-
 const defaultTenantArrayField = tenantsArrayField({
   tenantsArrayFieldName: "tenants",
   tenantsCollectionSlug: "tenants",
@@ -40,11 +34,7 @@ export const Users: CollectionConfig = {
     useAsTitle: 'email',
     hidden: ({ user }) => !isSuperAdmin(user),
   },
-  auth: {
-    cookies: {
-      ...(authCookieDomain ? { domain: authCookieDomain } : {}),
-    },
-  },
+  auth: true,
   fields: [
     {
       name: "username",
