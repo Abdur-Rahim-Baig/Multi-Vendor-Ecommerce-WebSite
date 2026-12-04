@@ -17,7 +17,7 @@ export const CartButton = ({tenantSlug, productId, isPurchased}: Props) => {
     return (
       <Button
         variant="elevated"
-        render={<Link prefetch href={`/library/${productId}`}>View In Library</Link>}
+        render={<Link href={`${process.env.NEXT_PUBLIC_APP_URL}/library/${productId}`}>View In Library</Link>}
         className="flex-1 font-medium bg-white"
       >
         View In Library
